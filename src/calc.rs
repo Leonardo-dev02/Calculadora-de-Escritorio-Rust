@@ -1,12 +1,4 @@
-/*  ENUMS
-    - Tipos de operadores: +, -, *, /, (, ).
-    - Tipos de errores{
-        Division entre cero
-        Desbordamiento en variable
-        Expresion invalida
-        Error desconocido
-      }
-*/
+
 enum Pieza{
     NumeroEntero(i64),
     NumeroFlotante(f64),
@@ -33,25 +25,6 @@ enum Salida{
     Error(Reporte),
 }
 
-impl Reporte{
-    /*
-        Lo que hace el lexer es recibir el toda la cadena de texto
-        E irla desglozando en tokens, piezas fundamentaales de la expresion
-        asaegurandose de, por ejemplo, si detecta espacios en blanco en la cadena ignorarlos
-        y de tener un simbolo extraño o letra que no debe estar ahí regresarlo como un error
-        en este caso el error tiene variantes gracias a mi enum y regresara uno de tipo ExpresionInvalida
-    */
-    fn lexer(entrada: String, tokens: &mut Vec<Token>) -> Reporte{
-
-
-
-
-        //Este return es provisional, planeo con un match evaluar lo que haya sucesido en el parcer
-        //Y depende a lo que haya sucesido es o que va a retornar
-        return Self::Correcto;
-    }
-}
-
 struct Token{
     valor: String,
     tipo: Pieza
@@ -60,16 +33,12 @@ struct Token{
 fn espacio_de_trabajo(entrada: String) -> Salida{
 
     let mut tokens: Vec<Token> = Vec::new();
-    let reporte: Reporte;
 
-    reporte = Reporte::lexer(entrada, &mut tokens);
-
-    match reporte {
+    match lexer(entrada, &mut tokens) {
         Reporte::Correcto => {
             let resultado: Salida = parser(&mut tokens);
 
 
-            
             return resultado;
         }
         Reporte::DivisionEntreCero => {
@@ -89,6 +58,21 @@ fn espacio_de_trabajo(entrada: String) -> Salida{
 
     
 }
+
+/*
+    Lo que hace el lexer es recibir el toda la cadena de texto
+    E irla desglozando en tokens, piezas fundamentaales de la expresion
+    asaegurandose de, por ejemplo, si detecta espacios en blanco en la cadena ignorarlos
+    y de tener un simbolo extraño o letra que no debe estar ahí regresarlo como un error
+    en este caso el error tiene variantes gracias a mi enum y regresara uno de tipo ExpresionInvalida
+*/
+fn lexer(entrada: String, tokens: &mut Vec<Token>) -> Reporte{
+
+    //Este return es provisional, planeo con un match evaluar lo que haya sucesido en el parcer
+    //Y depende a lo que haya sucesido es o que va a retornar
+    return Reporte::Correcto;
+}
+
 /*
     Lo que hace el parser es que una vez ya desglozada la entrada y transformada en aquellas piezas fundamentales/Tokens
     Se va a encargar de acomodar e ir operando la expresion matemática de acuerdo a la jerarquia de operaciones
